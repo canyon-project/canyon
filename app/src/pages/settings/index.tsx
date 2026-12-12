@@ -8,6 +8,7 @@ const LANGUAGES = [
   { value: "cn", labelKey: "settings.language.option.cn" },
   { value: "en", labelKey: "settings.language.option.en" },
   { value: "ja", labelKey: "settings.language.option.ja" },
+  { value: "ar", labelKey: "settings.language.option.ar" },
 ] as const;
 
 const SettingsPage = () => {

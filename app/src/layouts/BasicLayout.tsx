@@ -32,7 +32,14 @@ const BasicLayout: FC<{
   const formatBuildDateLabel = (iso: string, language: string) => {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    const localeTag = language === "en" ? "en-US" : language === "ja" ? "ja-JP" : "zh-CN";
+    const localeTag =
+      language === "en"
+        ? "en-US"
+        : language === "ja"
+          ? "ja-JP"
+          : language === "ar"
+            ? "ar"
+            : "zh-CN";
     return d.toLocaleDateString(localeTag, {
       year: "numeric",
       month: "long",
