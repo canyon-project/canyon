@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: canyon-postgres
+    ports:
+      - '35432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: '123456'
+      POSTGRES_DB: canyon_test_db
+    volumes:
+      - canyon_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d canyon_test_db']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  canyon_pg_data:

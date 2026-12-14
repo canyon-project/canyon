@@ -1,0 +1,28 @@
+{
+  "name": "api",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run src/lib/istanbul-coverage.test.ts",
+    "test:integration": "vitest run src/routes/collect.integration.test.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.4",
+    "dotenv": "^18.0.10",
+    "hono": "^5.0.0",
+    "kysely": "^0.29.9",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@hono/cli": "^1.0.0",
+    "@types/node": "^26.1.1",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
