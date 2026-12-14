@@ -1,4 +1,5 @@
 import { ConfigProvider, message, theme } from "antd";
+import arEG from "antd/es/locale/ar_EG";
 import enUS from "antd/es/locale/en_US";
 import jaJP from "antd/es/locale/ja_JP";
 import zhCN from "antd/es/locale/zh_CN";
@@ -12,9 +13,12 @@ const languages = {
   cn: zhCN,
   en: enUS,
   ja: jaJP,
+  ar: arEG,
 };
 
 const lng = (localStorage.getItem("language") || "cn") as keyof typeof languages;
+const direction = lng === "ar" ? "rtl" : "ltr";
+document.documentElement.dir = direction;
 
 const { darkAlgorithm } = theme;
 
@@ -37,6 +41,7 @@ const App = () => {
   return (
     <ConfigProvider
       locale={languages[lng]}
+      direction={direction}
       theme={{
         token: {
           colorPrimary: "#0071c2",

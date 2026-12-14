@@ -31,7 +31,7 @@ src/
 ├── i18n.ts              # 国际化配置
 ├── App.tsx
 └── main.tsx
-locales/                 # 多语言 JSON（cn/en/ja）
+locales/                 # 多语言 JSON（cn/en/ja/ar）
 prisma/
 └── schema.prisma        # 数据库模型
 ```
