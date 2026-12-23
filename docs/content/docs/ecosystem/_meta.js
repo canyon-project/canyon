@@ -6,4 +6,5 @@ export default {
   report: "@canyonjs/report",
   "git-diff": "@canyonjs/git-diff",
   playwright: "@canyonjs/playwright",
+  "react-native-coverage": "@canyonjs/react-native-coverage",
 };

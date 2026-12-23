@@ -1,0 +1,79 @@
+{
+  "name": "@canyonjs/react-native-coverage",
+  "version": "0.1.0",
+  "description": "Collect in-memory JavaScript coverage from React Native apps on Android and iOS Simulator.",
+  "keywords": [
+    "android",
+    "coverage",
+    "ios",
+    "istanbul",
+    "react-native"
+  ],
+  "homepage": "https://github.com/canyon-project/canyon/tree/main/tools/react-native-coverage",
+  "bugs": {
+    "url": "https://github.com/canyon-project/canyon/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/canyon-project/canyon.git",
+    "directory": "tools/react-native-coverage"
+  },
+  "bin": {
+    "native-coverage": "./bin/native-coverage.mjs"
+  },
+  "files": [
+    "android/build.gradle",
+    "android/src/",
+    "bin/",
+    "ios/",
+    "src/",
+    "CanyonReactNativeCoverage.podspec"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./src/register.js"
+  ],
+  "exports": {
+    "./register": {
+      "types": "./src/register.d.ts",
+      "react-native": "./src/register.js",
+      "default": "./src/register.js"
+    },
+    "./collector": {
+      "types": "./src/collector.d.mts",
+      "import": "./src/collector.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "react-native": "^0.86.0"
+  },
+  "peerDependenciesMeta": {
+    "react-native": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "codegenConfig": {
+    "name": "CanyonReactNativeCoverageSpec",
+    "type": "modules",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.canyonjs.reactnativecoverage"
+    },
+    "ios": {
+      "modulesProvider": {
+        "CanyonReactNativeCoverage": "CanyonReactNativeCoverage"
+      }
+    }
+  }
+}

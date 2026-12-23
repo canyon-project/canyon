@@ -1,0 +1,21 @@
+apply plugin: "com.android.library"
+apply plugin: "com.facebook.react"
+
+android {
+    namespace "com.canyonjs.reactnativecoverage"
+    compileSdk(rootProject.ext.has("compileSdkVersion") ? rootProject.ext.compileSdkVersion : 36)
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        minSdk(rootProject.ext.has("minSdkVersion") ? rootProject.ext.minSdkVersion : 24)
+        def coverageEnabled = project.providers.gradleProperty("canyonReactNativeCoverage").orNull == "1"
+        buildConfigField "boolean", "COVERAGE_ENABLED", coverageEnabled.toString()
+    }
+}
+
+dependencies {
+    implementation("com.facebook.react:react-android")
+}
