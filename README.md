@@ -40,6 +40,7 @@ If you want **full control** over coverage and test metadata, you can **[self-ho
 | [@canyonjs/babel-plugin](https://docs.canyonjs.io/docs/ecosystem/babel-plugin) | [![@canyonjs/babel-plugin-status]][@canyonjs/babel-plugin-package] | Babel plugin that detects pipeline / CI environment variables |
 | [@canyonjs/cli](https://docs.canyonjs.io/docs/ecosystem/cli) | [![@canyonjs/cli-status]][@canyonjs/cli-package] | Scans local `.canyon_output` and uploads coverage to the server |
 | [@canyonjs/collect](https://docs.canyonjs.io/docs/ecosystem/collect) | [![@canyonjs/collect-status]][@canyonjs/collect-package] | Browser-side script package for collecting coverage from web apps |
+| [@canyonjs/react-native-coverage](./tools/react-native-coverage) | Pending npm release | Collects raw JavaScript coverage from React Native apps on Android and iOS Simulator |
 
 [@canyonjs/babel-plugin-status]: https://img.shields.io/npm/v/@canyonjs/babel-plugin.svg
 [@canyonjs/cli-status]: https://img.shields.io/npm/v/@canyonjs/cli.svg

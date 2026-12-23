@@ -1,0 +1,32 @@
+# @canyonjs/react-native-coverage
+
+`@canyonjs/react-native-coverage` 从 Android 和 iOS Simulator 上运行的 React Native App 读取原始 Istanbul JavaScript 覆盖率。它不依赖 Midscene、Appium、Detox 等任何特定测试框架，也不要求运行 Canyon 服务。
+
+## 怎么工作
+
+1. **构建时插桩。** 应用用 Istanbul 给业务 JS/TS 加计数器。设备运行这些代码时，当前 RN JS runtime 更新 `globalThis.__coverage__`。
+2. **App 暴露数据。** 入口中的 `import "@canyonjs/react-native-coverage/register"` 接入随 npm 包自动链接的原生模块。只有明确启用的测试构建才监听；收到请求后，JS 读取内存中的覆盖率，原生模块只负责回传。
+3. **runner 落盘。** 测试侧在关键步骤或关闭 App 前主动调用 Node API 或 CLI。Android 通过 ADB 转发，iOS Simulator 通过宿主 loopback 取数。每次写一份独立 JSON；不合并、不清零，也不直接上传。
+
+## 接入与使用
+
+支持 RN 0.86.x 新架构。项目安装此包后，应用需要启用 Istanbul 插桩和覆盖率原生构建开关，再重新安装测试 App。完整的 [Android / iOS 构建与接入步骤](https://github.com/canyon-project/canyon/tree/main/tools/react-native-coverage#接入-app) 在包的 README 中。
+
+```js
+// React Native 的入口，例如 index.js。
+import "@canyonjs/react-native-coverage/register";
+```
+
+```js
+// 测试 runner：关 App 前调用；覆盖率保存到 runner 本地。
+import { requestCoverage, saveCoverage } from "@canyonjs/react-native-coverage/collector";
+
+const coverage = await requestCoverage({
+  platform: "android",
+  device: "emulator-5554",
+  app: "com.example.app",
+});
+await saveCoverage(".canyon_output", coverage, "after-login");
+```
+
+也可直接调用 `native-coverage --platform android --device emulator-5554 --app com.example.app`，默认写到 `.canyon_output/`。iOS Simulator 使用 `--platform ios` 和 Simulator UDID。iOS 真机、未加载的源文件、其他 JS runtime 与原生代码不在覆盖范围内。
