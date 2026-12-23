@@ -2,6 +2,8 @@
 
 从 Android 和 iOS Simulator 上运行的 React Native App 读取 JavaScript 覆盖率。App 只按请求返回当前 JS runtime 的 Istanbul `globalThis.__coverage__`，由测试 runner 一次取数、保存一份原始 JSON。可与 Midscene、Appium、Detox、自研框架或手工测试一起使用，不依赖 Canyon 服务。
 
+> 下一版拟改用 [HTTP collector 方案](./HTTP-COLLECTOR.md)：runner 主动请求，App 长轮询并 POST 回传，不再依赖原生采集模块。本文其余部分仍描述当前已实现的原生 socket 方案。
+
 ## 接入 App
 
 要求 React Native **0.86.x 新架构**，使用标准 Android 和 iOS autolinking。独立 runner 需要 Node.js 20 以上，不需要安装 React Native；构建 App 时请遵循 React Native 自己的 Node.js 版本要求。
